@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #eaf1f9;
+  --c-bg-2: #f7fbff;
+  --c-surface: #ffffff;
+  --c-glass: rgba(255, 255, 255, 0.62);
+  --c-glass-2: rgba(255, 255, 255, 0.85);
+  --c-brd: rgba(15, 55, 100, 0.11);
+  --c-brd-2: rgba(15, 55, 100, 0.2);
+  --c-ink: #082038;
+  --c-ink-2: #4a657e;
+  --c-ink-3: #7d94aa;
+  --c-blue: #1f6fe5;
+  --c-blue-soft: #6ea6ff;
+  --c-teal: #0fb5a6;
+  --c-crimson: #dd3f5c;
+  --c-amber: #e59321;
+  --c-violet: #6a63e8;
+  --c-shadow: 20 60 110;
+  --c-shadow-a: 0.13;
+  --c-grid: rgba(15, 55, 100, 0.07);
+}
+
+.dark {
+  --c-bg: #040810;
+  --c-bg-2: #070e1b;
+  --c-surface: #0a1424;
+  --c-glass: rgba(14, 28, 48, 0.55);
+  --c-glass-2: rgba(12, 24, 42, 0.8);
+  --c-brd: rgba(125, 205, 235, 0.14);
+  --c-brd-2: rgba(125, 205, 235, 0.28);
+  --c-ink: #e6f2fb;
+  --c-ink-2: #90aec6;
+  --c-ink-3: #5f7d97;
+  --c-blue: #4d93ff;
+  --c-blue-soft: #2b5fb8;
+  --c-teal: #2ee6c8;
+  --c-crimson: #ff5d76;
+  --c-amber: #ffbe4d;
+  --c-violet: #9b8cff;
+  --c-shadow: 0 0 0;
+  --c-shadow-a: 0.55;
+  --c-grid: rgba(120, 190, 230, 0.08);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg2: var(--c-bg-2);
+  --color-surface: var(--c-surface);
+  --color-glass: var(--c-glass);
+  --color-glass2: var(--c-glass-2);
+  --color-brd: var(--c-brd);
+  --color-brd2: var(--c-brd-2);
+  --color-ink: var(--c-ink);
+  --color-ink2: var(--c-ink-2);
+  --color-ink3: var(--c-ink-3);
+  --color-blue: var(--c-blue);
+  --color-bluesoft: var(--c-blue-soft);
+  --color-teal: var(--c-teal);
+  --color-crimson: var(--c-crimson);
+  --color-amber: var(--c-amber);
+  --color-violet: var(--c-violet);
+
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+.glass,
+.glass-solid,
+.chip,
+header,
+footer,
+section {
+  transition: background-color 0.55s ease, color 0.45s ease,
+    border-color 0.55s ease, box-shadow 0.55s ease;
+}
+
+::selection {
+  background: var(--c-teal);
+  color: #03121c;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.032em;
+}
+
+.glass {
+  background: var(--c-glass);
+  border: 1px solid var(--c-brd);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 18px 44px -22px rgba(var(--c-shadow) / var(--c-shadow-a)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .glass {
+  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(160, 220, 255, 0.07);
+}
+
+.glass-solid {
+  background: var(--c-glass-2);
+  border: 1px solid var(--c-brd);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.grid-bg {
+  background-image: linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 62% at 50% 42%, #000 30%, transparent 78%);
+}
+
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto -10%;
+  height: 120%;
+  background: radial-gradient(38% 42% at 22% 30%, color-mix(in srgb, var(--c-blue) 32%, transparent), transparent 70%),
+    radial-gradient(34% 38% at 78% 24%, color-mix(in srgb, var(--c-teal) 30%, transparent), transparent 70%),
+    radial-gradient(30% 34% at 55% 72%, color-mix(in srgb, var(--c-violet) 22%, transparent), transparent 72%);
+  filter: blur(24px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.dark .aurora::before {
+  opacity: 0.42;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(-2%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, -3%, 0) scale(1.08); }
+}
+
+.tabnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  letter-spacing: -0.04em;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, var(--c-brd2), transparent);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  left: 130%;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  70% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+@keyframes ecg-dash {
+  to { stroke-dashoffset: -600; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes flow-x {
+  0% { transform: translateX(-8%); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateX(108%); opacity: 0; }
+}
+
+@keyframes spark-travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora::before, .float-y, .pulse-ring { animation: none !important; }
+}
